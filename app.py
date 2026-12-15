@@ -11,12 +11,14 @@ st.set_page_config(
                "Phú", "Đạt", "Thành", "Hòa", "Điệp"],
     "Chuyen_can": [8, 9, 7, 8, 9, 6, 8, 7, 9, 10],
     "Giua_ky": [7, 8, 6, 9, 7, 8, 9, 7, 8, 9],
-    "Cuoi_ky": [8, 9, 7, 8, 8, 7, 9, 8, 8, 10]}
+    "Cuoi_ky": [8, 9, 7, 8, 8, 7, 9, 8, 8, 10]
+  }
 df = pd.DataFrame(data)
 df["Tong_ket"] = (
     0.2 * df["Chuyen_can"]
     + 0.3 * df["Giua_ky"]
-    + 0.5 * df["Cuoi_ky"])
+    + 0.5 * df["Cuoi_ky"]
+)
 def xep_loai(diem):
     if diem >= 8.5:
         return "Giỏi"
@@ -36,7 +38,8 @@ bang_diem = df.rename(columns={
     "Giua_ky": "Giữa kỳ",
     "Cuoi_ky": "Cuối kỳ",
     "Tong_ket": "Tổng kết",
-    "Xep_loai": "Xếp loại"})
+    "Xep_loai": "Xếp loại"}
+                     )
 st.dataframe(bang_diem, use_container_width=True)
 st.subheader("Thống kê kết quả học tập")
 diem_tb = df["Tong_ket"].mean()
