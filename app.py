@@ -5,6 +5,7 @@ st.set_page_config(
     page_title="Quản lý điểm sinh viên",
     page_icon="📚",
     layout="wide"
+)
   data = {
     "Ho_ten": ["Đoan", "Phúc", "Trần", "Lộc", "Phú",
                "Phú", "Đạt", "Thành", "Hòa", "Điệp"],
